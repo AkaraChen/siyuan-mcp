@@ -4,7 +4,9 @@ from fastmcp import FastMCP
 import httpx
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--siyuan-base", default="http://localhost:6806", help="Base URL for Siyuan API")
+parser.add_argument(
+    "--siyuan-base", default="http://localhost:6806", help="Base URL for Siyuan API"
+)
 args, _ = parser.parse_known_args()
 
 client = httpx.AsyncClient(base_url=args.siyuan_base)
