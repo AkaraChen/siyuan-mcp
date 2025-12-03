@@ -1,5 +1,6 @@
 import json
 import argparse
+from pathlib import Path
 from fastmcp import FastMCP
 import httpx
 
@@ -9,8 +10,15 @@ parser.add_argument(
 )
 args, _ = parser.parse_known_args()
 
+# Use pathlib to find openapi.json relative to this file
+current_dir = Path(__file__).parent
+openapi_path = current_dir / "openapi.json"
+
+if not openapi_path.exists():
+    raise FileNotFoundError(f"Could not find openapi.json at {openapi_path}")
+
 client = httpx.AsyncClient(base_url=args.siyuan_base)
-with open("openapi.json", "r", encoding="utf-8") as f:
+with open(openapi_path, "r", encoding="utf-8") as f:
     openapi_spec = json.loads(f.read())
 
 app = FastMCP.from_openapi(
@@ -18,5 +26,8 @@ app = FastMCP.from_openapi(
     client=client,
 )
 
-if __name__ == "__main__":
+def main():
     app.run()
+
+if __name__ == "__main__":
+    main()
