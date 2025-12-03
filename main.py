@@ -1,8 +1,13 @@
 import json
+import argparse
 from fastmcp import FastMCP
 import httpx
 
-client = httpx.AsyncClient(base_url="http://localhost:6806")
+parser = argparse.ArgumentParser()
+parser.add_argument("--siyuan-base", default="http://localhost:6806", help="Base URL for Siyuan API")
+args, _ = parser.parse_known_args()
+
+client = httpx.AsyncClient(base_url=args.siyuan_base)
 with open("openapi.json", "r", encoding="utf-8") as f:
     openapi_spec = json.loads(f.read())
 
